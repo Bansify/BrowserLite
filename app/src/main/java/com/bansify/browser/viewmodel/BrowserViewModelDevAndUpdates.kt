@@ -635,7 +635,7 @@ fun BrowserViewModel.remindUpdateLater() {
 
 fun BrowserViewModel.openUpdateOnGitHub(releasePageUrl: String) {
     _showUpdateSheet.value = false
-    val targetUrl = releasePageUrl.ifBlank { "https://github.com/Bansify/browser/releases" }
+    val targetUrl = releasePageUrl.ifBlank { "https://github.com/BansifyOfficial/BrowserLite/releases" }
     createNewTab(url = targetUrl, isIncognito = false)
 }
 

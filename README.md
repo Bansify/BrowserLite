@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero.png" alt="Bansify Browser" width="100%">
+  <img src="docs/assets/hero.png" alt="Bansify Browser Lite" width="100%">
 </p>
 
 <p align="center">
@@ -8,12 +8,20 @@
   </a>
 </p>
 
-<h1 align="center">Two engines. One browser. Extensions included.</h1>
+<h1 align="center">Bansify Browser Lite</h1>
 
 <p align="center">
-  <b>🌐 Chromium WebView for everyday speed &nbsp;+&nbsp; 🦊 Firefox GeckoView for real Firefox extensions — inside one APK.</b><br>
+  <b>🌐 The light, WebView-based line of Bansify Browser — small download, Chrome-style gestures,
+  the same privacy defaults.</b><br>
   A privacy-first Android browser for Phones, Tablets &amp; Android TV.<br>
   No trackers • No analytics • No account needed to browse • Made in India ❤️ Made for the World
+</p>
+
+<p align="center">
+  <sub><b>Repo status:</b> this is the <b>Lite</b> line, started from the
+  <a href="https://github.com/Bansify/browser">Bansify/browser</a> codebase.
+  The WebView-only cleanup is in progress, so the Firefox engine code is still in the tree
+  and the release assets below are named after the shared build matrix.</sub>
 </p>
 
 <p align="center">
@@ -35,77 +43,46 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/🧩%20EXTENSIONS-Firefox%20AMO%20%2B%20.xpi-D81B60?style=for-the-badge">
-  <img src="https://img.shields.io/badge/⚙️%20ENGINES-2--IN--1%20Dual%20Engine-4B46C8?style=for-the-badge">
+  <img src="https://img.shields.io/badge/⚡%20SIZE-12.6%20MB%20arm64-4B46C8?style=for-the-badge">
+  <img src="https://img.shields.io/badge/🌐%20ENGINE-Chromium%20WebView-1E88E5?style=for-the-badge">
   <img src="https://img.shields.io/badge/🛡️%20TRACKERS-ZERO%20Telemetry-2E7D32?style=for-the-badge">
-  <img src="https://img.shields.io/badge/📺%20DEVICES-Phone%20%7C%20Tablet%20%7C%20TV-1E88E5?style=for-the-badge">
+  <img src="https://img.shields.io/badge/📺%20DEVICES-Phone%20%7C%20Tablet%20%7C%20TV-E65100?style=for-the-badge">
 </p>
 
 ---
 
-<h2 align="center">🆕 What's New — Firefox Extension Support Is Here</h2>
+<h2 align="center">🪶 What Lite Is</h2>
 
 <p align="center">
-  <b>Install real Firefox add-ons inside Bansify Browser.</b><br>
-  Ad blockers, password managers, dark-mode enforcers, translators, YouTube tweaks — the whole
-  Firefox add-on ecosystem, running on a genuine GeckoView engine.
+  Lite is the <b>small, fast line</b> of Bansify Browser. It runs on the Chromium WebView that already
+  ships with your phone — no bundled browser engine, no 80 MB download.<br>
+  Need real Firefox add-ons? That is what the full <a href="https://github.com/Bansify/browser">Bansify Browser</a> is for.
 </p>
 
 <table align="center" width="100%">
   <tr>
     <td align="center" width="33%" valign="top">
-      <img src="https://img.shields.io/badge/1-BROWSE%20AMO-E65100?style=for-the-badge" alt="Browse AMO"><br><br>
-      <b>Browse addons.mozilla.org</b><br>
-      <sub>Open the Extensions screen and explore the Firefox store right inside the app.</sub>
+      <img src="https://img.shields.io/badge/⚡%20SMALL-12.6%20MB-4B46C8?style=for-the-badge" alt="Small"><br><br>
+      <b>Starts in a blink</b><br>
+      <sub>Small install, quick launch, low RAM use — good for older phones too.</sub>
     </td>
     <td align="center" width="33%" valign="top">
-      <img src="https://img.shields.io/badge/2-IMPORT%20.XPI-4B46C8?style=for-the-badge" alt="Import XPI"><br><br>
-      <b>Import any .xpi file</b><br>
-      <sub>Got an add-on saved on your phone? Install it directly — no store needed.</sub>
+      <img src="https://img.shields.io/badge/🌐%20WEBVIEW-Phone%27s%20own%20engine-1E88E5?style=for-the-badge" alt="WebView"><br><br>
+      <b>Always up to date</b><br>
+      <sub>Uses the system WebView, so the engine updates with your phone.</sub>
     </td>
     <td align="center" width="33%" valign="top">
-      <img src="https://img.shields.io/badge/3-MANAGE%20%26%20CONTROL-00897B?style=for-the-badge" alt="Manage Extensions"><br><br>
-      <b>Manage, disable, remove</b><br>
-      <sub>One screen for every installed add-on, with per-extension permissions and clear errors.</sub>
+      <img src="https://img.shields.io/badge/🛡️%20PRIVACY-Same%20defaults-2E7D32?style=for-the-badge" alt="Privacy"><br><br>
+      <b>Same privacy defaults</b><br>
+      <sub>Ad and tracker blocking, HTTPS-first, private mode — exactly like the full app.</sub>
     </td>
   </tr>
 </table>
 
----
-
-<h2 align="center">⚙️ Dual Engine — Chromium WebView + Firefox Gecko</h2>
-
 <p align="center">
-  Most Android browsers force one engine on you. Bansify ships <b>two</b> — and lets you pick per tab.<br>
-  Light pages stay fast on WebView. Extension-heavy pages get the real Firefox engine.
-</p>
-
-<table align="center" width="100%">
-  <tr>
-    <td align="center" width="50%" valign="top">
-      <img src="https://img.shields.io/badge/🌐%20CHROMIUM%20WEBVIEW-Default%20Engine-1E88E5?style=for-the-badge" alt="Chromium WebView"><br><br>
-      <b>Fast • light • battery-friendly</b><br>
-      <sub>System WebView with the full Chrome gesture suite,<br>ad blocking and instant startup.</sub>
-    </td>
-    <td align="center" width="50%" valign="top">
-      <img src="https://img.shields.io/badge/🦊%20FIREFOX%20GECKO-Extension%20Engine-E65100?style=for-the-badge" alt="Firefox Gecko"><br><br>
-      <b>Real Firefox engine, real add-ons</b><br>
-      <sub>GeckoView runtime with Firefox Enhanced Tracking Protection,<br>AMO store, .xpi import and extension manager.</sub>
-    </td>
-  </tr>
-</table>
-
-| | 🌐 Chromium WebView | 🦊 Firefox GeckoView |
-|---|:---|:---|
-| **Status** | Default engine, always on | Opt-in engine, toggle in Settings |
-| **Speed &amp; RAM** | Fastest, smallest footprint | Heavier — built for compatibility |
-| **Firefox extensions** | — | ✅ AMO store, ✅ .xpi import, ✅ manager |
-| **Tracking protection** | Built-in ad &amp; tracker blocker | Firefox ETP + host lists |
-| **Where to switch** | Settings → Browser Engine | Settings → Browser Engine |
-| **Per-tab memory** | Each tab keeps its own engine | Each tab keeps its own engine |
-
-<p align="center">
-  <sub>Both engines share one tab bar, one history, one bookmark set and one sync account — switching never resets your session.</sub>
+  <sub><b>Update channel:</b> Lite builds come only from this repository
+  (<code>BansifyOfficial/BrowserLite</code>) and only update other Lite installs —
+  they never replace or overwrite the full Bansify Browser app.</sub>
 </p>
 
 ---
@@ -153,7 +130,7 @@
 
 ---
 
-<h2 align="center">📲 Download Bansify Browser for Android</h2>
+<h2 align="center">📲 Download Bansify Browser Lite for Android</h2>
 
 <p align="center">
   <a href="https://github.com/Bansify/browser/releases/latest">
@@ -174,8 +151,8 @@
 </p>
 
 <p align="center">
-  <a href="https://browser.bansify.com">
-    <img src="https://img.shields.io/badge/Official%20Website-browser.bansify.com-0C5166?style=for-the-badge&logo=googlechrome&logoColor=white" height="36">
+  <a href="https://github.com/BansifyOfficial/BrowserLite/releases">
+    <img src="https://img.shields.io/badge/Lite%20Channel-BrowserLite%20Releases-4B46C8?style=for-the-badge&logo=github&logoColor=white" height="36">
   </a>
   &nbsp;
   <a href="docs/FOSS_STORES.md">
@@ -237,8 +214,8 @@
 <h2 align="center">✨ Feature Highlights</h2>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Extensions-AMO%20%2B%20.xpi%20%2B%20Manager-D81B60?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Engines-WebView%20%2B%20Gecko-4B46C8?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Size-12.6%20MB%20arm64-4B46C8?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Engine-Chromium%20WebView-1E88E5?style=for-the-badge">
   <img src="https://img.shields.io/badge/Gestures-Swipe%20Address%20Bar%20%26%20Drag%20Menus-00897B?style=for-the-badge">
   <img src="https://img.shields.io/badge/Profiles-Multi--Profile%20Isolation-1E88E5?style=for-the-badge">
   <img src="https://img.shields.io/badge/Themes-Bansify%20%E2%80%A2%20Chrome%20%E2%80%A2%20Firefox%20%E2%80%A2%20OLED-E65100?style=for-the-badge">
@@ -247,8 +224,8 @@
 
 | Pillar | What You Get |
 |---|---|
-| 🧩 **Firefox Extensions** | **Browse AMO**, **import .xpi files**, and **manage every add-on** from one screen — enable, disable, remove, and see per-extension permissions with clear error messages. |
-| ⚙️ **Dual Engine** | **Chromium WebView** by default for speed, **Firefox GeckoView** when you need real extensions. Switch in Settings → Browser Engine; each tab keeps the engine it was opened with. |
+| ⚡ **Small and quick** | Ships without a bundled browser engine, so the download stays around 12 MB and the app opens in a blink. |
+| 🌐 **Chromium WebView engine** | Runs on your phone's own WebView — the engine updates with the system, no extra 80 MB to download. |
 | 🖐️ **Chrome Gesture Suite** | **Swipe Left/Right** on the address bar to switch tabs, **Swipe Up/Down** to open All Tabs, **Hold Address Bar** for Copy Link / Copy Clean Link (no trackers) / Paste & Go / 1-Tap Bottom Bar toggle, plus **Single-Stroke Drag-to-Open & Drag-to-Select** on both the **Tab button** and **3-dot menu**. |
 | 👥 **Multiple Profiles** | Separate **Personal**, **Work**, **Study** or custom profiles—each with isolated cookies, tabs, history, bookmarks and themes. Switch in one tap from the toolbar avatar. |
 | 🎨 **Expressive Themes** | Choose **Bansify Expressive**, **Chrome Classic**, **Firefox Aurora**, **Indian Tricolor / Saffron**, **Midnight Indigo**, or **Pure OLED Black** with zero-flash instant startup. |
@@ -337,9 +314,9 @@ cd browser
   <img src="https://img.shields.io/badge/Closed%20or%20Paid%20Forks-Strictly%20Prohibited-C62828?style=for-the-badge">
 </p>
 
-Bansify Browser is free software under the **GNU General Public License, version 3** (`GPL-3.0-only`). See [LICENSE](LICENSE) for the full text:
+Bansify Browser Lite is free software under the **GNU General Public License, version 3** (`GPL-3.0-only`). See [LICENSE](LICENSE) for the full text:
 - You may use, study, modify and redistribute this code.
 - If you distribute a modified version, it must stay under the GPL and you must make the full source code available.
 - **No closed or paid fork is permitted.**
 
-**Trademark:** The **Bansify** name, the Bansify Browser logo and the app icon are **not** covered by the GPL and remain the property of the owner. A fork may exist under the GPL, but it must use a different name and a different icon.
+**Trademark:** The **Bansify** name, the Bansify Browser / Bansify Browser Lite logo and the app icon are **not** covered by the GPL and remain the property of the owner. A fork may exist under the GPL, but it must use a different name and a different icon.

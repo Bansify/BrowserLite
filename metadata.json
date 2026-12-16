@@ -1,6 +1,8 @@
 {
-  "name": "Bansify Browser",
+  "name": "Bansify Browser Lite",
   "description": "Fast, tabbed Android web browser with Chrome-inspired interface, live WebView engine, Incognito mode, bookmarks, history, downloads, and deep settings.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
