@@ -341,7 +341,7 @@ fun BrowserAlertsScreen(
                                 OutlinedButton(onClick = onRefresh) {
                                     Text("Retry")
                                 }
-                                OutlinedButton(onClick = { onOpenUrl("https://github.com/BansifyOfficial/BrowserLite/releases") }) {
+                                OutlinedButton(onClick = { onOpenUrl("https://github.com/Bansify/BrowserLite/releases") }) {
                                     Text("Open Releases")
                                 }
                             }

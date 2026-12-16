@@ -487,7 +487,7 @@ fun UpdateAvailableSheet(
                     .background(cardHighBg)
                     .clickable {
                         val url = release.releasePageUrl.ifBlank {
-                            "https://github.com/BansifyOfficial/BrowserLite/releases/tag/v${release.versionName.removePrefix("v")}"
+                            "https://github.com/Bansify/BrowserLite/releases/tag/v${release.versionName.removePrefix("v")}"
                         }
                         onOpenOnGitHub(url)
                     }

@@ -81,7 +81,7 @@
 
 <p align="center">
   <sub><b>Update channel:</b> Lite builds come only from this repository
-  (<code>BansifyOfficial/BrowserLite</code>) and only update other Lite installs —
+  (<code>Bansify/BrowserLite</code>) and only update other Lite installs —
   they never replace or overwrite the full Bansify Browser app.</sub>
 </p>
 
@@ -151,7 +151,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/BansifyOfficial/BrowserLite/releases">
+  <a href="https://github.com/Bansify/BrowserLite/releases">
     <img src="https://img.shields.io/badge/Lite%20Channel-BrowserLite%20Releases-4B46C8?style=for-the-badge&logo=github&logoColor=white" height="36">
   </a>
   &nbsp;

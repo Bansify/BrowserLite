@@ -10,16 +10,16 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Checks GitHub Releases (`BansifyOfficial/BrowserLite`) for a build newer than the installed one,
+ * Checks GitHub Releases (`Bansify/BrowserLite`) for a build newer than the installed one,
  * matching the exact build variant (`BuildConfig.DEBUG` -> `*-Debug.apk`,
  * `!BuildConfig.DEBUG` -> `*-Release.apk`) and never offering `.aab` bundles on device.
  */
 object UpdateChecker {
 
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/BansifyOfficial/BrowserLite/releases/latest"
+        "https://api.github.com/repos/Bansify/BrowserLite/releases/latest"
     private const val RELEASES_LIST_URL =
-        "https://api.github.com/repos/BansifyOfficial/BrowserLite/releases?per_page=10"
+        "https://api.github.com/repos/Bansify/BrowserLite/releases?per_page=10"
     private const val MAX_RELEASE_JSON_BYTES = 2 * 1024 * 1024
 
     internal fun isTrustedReleaseAssetUrl(rawUrl: String): Boolean {
@@ -144,7 +144,7 @@ object UpdateChecker {
                                 title = obj.optString("name", "").trim().ifBlank { "Bansify Browser $tag" },
                                 body = obj.optString("body", "").trim(),
                                 publishedAt = obj.optString("published_at", "").trim(),
-                                htmlUrl = htmlUrl.ifBlank { "https://github.com/BansifyOfficial/BrowserLite/releases" },
+                                htmlUrl = htmlUrl.ifBlank { "https://github.com/Bansify/BrowserLite/releases" },
                                 isPrerelease = obj.optBoolean("prerelease", false)
                             )
                         )
