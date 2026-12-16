@@ -1,0 +1,391 @@
+package com.bansify.browser.ui.screens
+
+import android.webkit.WebView
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.bansify.browser.browser.DeveloperModeTools
+import com.bansify.browser.data.BansifyAccountState
+import com.bansify.browser.data.BrowserSettings
+import com.bansify.browser.data.BrowserTab
+import com.bansify.browser.data.ServiceId
+import com.bansify.browser.data.SettingsSubScreen
+import com.bansify.browser.data.UserAgentPreset
+import com.bansify.browser.ui.components.BansifyPastelPair
+import com.bansify.browser.ui.components.ExpressiveGroupedCard
+import com.bansify.browser.ui.components.bansifyPastelPair
+import com.bansify.browser.ui.screens.settings.BansifySettingsHome
+import com.bansify.browser.ui.screens.settings.BansifyTokens
+import com.bansify.browser.ui.theme.LocalCompactDensity
+import com.bansify.browser.ui.theme.LocalExpressivePastelCards
+import com.bansify.browser.ui.theme.LocalIsDarkBrowserTheme
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsScreen(
+    subScreen: SettingsSubScreen,
+    settings: BrowserSettings,
+    accountState: BansifyAccountState,
+    bookmarksCount: Int,
+    historyCount: Int,
+    openTabsCount: Int,
+    shortcutsCount: Int,
+    downloadsCount: Int,
+    onBack: () -> Unit,
+    onNavigateSubScreen: (SettingsSubScreen) -> Unit,
+    onOpenDeleteBrowsingData: () -> Unit,
+    onUpdateSettings: ((BrowserSettings) -> BrowserSettings) -> Unit,
+    onSignInBansify: (displayName: String, email: String, avatarColorHex: Long) -> Unit,
+    onUpdateBansifyProfile: (displayName: String, email: String, avatarColorHex: Long) -> Unit,
+    onSignOutBansify: () -> Unit,
+    onUpdateBansifySync: ((BansifyAccountState) -> BansifyAccountState) -> Unit,
+    onSyncNow: () -> Unit,
+    adBlockedCount: Long = 0,
+    sitePermissionDecisions: List<com.bansify.browser.data.SitePermissionDecision> = emptyList(),
+    onResetAdBlockCount: () -> Unit = {},
+    onForgetSitePermission: (String) -> Unit = {},
+    onForgetAllSitePermissions: () -> Unit = {},
+    adBlockAllowlist: Set<String> = emptySet(),
+    onDisallowAds: (String) -> Unit = {},
+    onClearAdsAllowlist: () -> Unit = {},
+    updateState: com.bansify.browser.updater.UpdateState = com.bansify.browser.updater.UpdateState.Idle,
+    autoCheckUpdates: Boolean = true,
+    showUpdatePopup: Boolean = true,
+    onCheckForUpdates: () -> Unit = {},
+    onDownloadUpdate: () -> Unit = {},
+    onInstallUpdate: () -> Unit = {},
+    onOpenPlayListing: () -> Unit = {},
+    onSetAutoCheckUpdates: (Boolean) -> Unit = {},
+    onSetShowUpdatePopup: (Boolean) -> Unit = {},
+    onCancelUpdateDownload: () -> Unit = {},
+    onOpenUpdateSheet: () -> Unit = {},
+    credentials: List<com.bansify.browser.data.CredentialEntity> = emptyList(),
+    onSaveCredential: (id: Long, origin: String, username: String, plainPassword: String) -> Unit = { _, _, _, _ -> },
+    onDeleteCredential: (Long) -> Unit = {},
+    onDeleteAllCredentials: () -> Unit = {},
+    activeTab: BrowserTab = BrowserTab(),
+    activeWebView: WebView? = null,
+    deviceDefaultUserAgent: String = "",
+    effectiveUserAgent: String = "",
+    consoleEntries: List<DeveloperModeTools.ConsoleEntry> = emptyList(),
+    devErrorEntries: List<DeveloperModeTools.DevErrorEntry> = emptyList(),
+    onApplicationVersionClick: () -> Unit = {},
+    onSetDeveloperOptionsMasterEnabled: (Boolean) -> Unit = {},
+    onSetRemoteDebuggingEnabled: (Boolean) -> Unit = {},
+    onResetDeveloperSettings: () -> Unit = {},
+    onEvaluateConsoleSnippet: (String) -> Unit = {},
+    onClearConsole: () -> Unit = {},
+    onClearDevErrors: () -> Unit = {},
+    onApplyUserAgent: (UserAgentPreset, String) -> Unit = { _, _ -> },
+    onClearWebViewCache: () -> Unit = {},
+    onShowSnackbar: (String) -> Unit = {},
+    onOpenService: (ServiceId) -> Unit = {},
+    onOpenGeckoDiagnostics: () -> Unit = {},
+    onBrowseAmoInGeckoTab: (String) -> Unit = {},
+    onOpenExtensionPage: (url: String, title: String) -> Unit = { url, _ -> onBrowseAmoInGeckoTab(url) },
+    onOpenExtensionPopupById: (String) -> Unit = {},
+    hasSyncPassphrase: Boolean = false,
+    onSetSyncPassphrase: (String?) -> Unit = {},
+    onOpenUrl: (String) -> Unit = {}
+) {
+    BackHandler { onBack() }
+
+    when (subScreen) {
+        SettingsSubScreen.EXTENSIONS -> {
+            if (com.bansify.browser.BuildConfig.HAS_GECKOVIEW) {
+                ExtensionsScreen(
+                    settings = settings,
+                    onBack = onBack,
+                    onUpdateSettings = onUpdateSettings,
+                    onBrowseAmoInGeckoTab = onBrowseAmoInGeckoTab,
+                    onOpenExtensionPage = onOpenExtensionPage,
+                    onOpenExtensionPopup = { ext -> onOpenExtensionPopupById(ext.id) },
+                    onShowSnackbar = onShowSnackbar
+                )
+            } else {
+                BansifySettingsHome(
+                    settings = settings,
+                    appVersion = com.bansify.browser.BuildConfig.VERSION_NAME,
+                    preferenceCount = 19,
+                    onBack = onBack,
+                    onNavigate = onNavigateSubScreen,
+                    onReplayOnboarding = {
+                        onUpdateSettings { it.copy(onboardingCompleted = false) }
+                    }
+                )
+            }
+        }
+
+        SettingsSubScreen.BANSIFY_ACCOUNT -> {
+            BansifyAccountScreen(
+                accountState = accountState,
+                bookmarksCount = bookmarksCount,
+                historyCount = historyCount,
+                openTabsCount = openTabsCount,
+                shortcutsCount = shortcutsCount,
+                downloadsCount = downloadsCount,
+                onBack = onBack,
+                onSignIn = onSignInBansify,
+                onUpdateProfile = onUpdateBansifyProfile,
+                onSignOut = onSignOutBansify,
+                onUpdateSync = onUpdateBansifySync,
+                onSyncNow = onSyncNow,
+                hasSyncPassphrase = hasSyncPassphrase,
+                onSetSyncPassphrase = onSetSyncPassphrase
+            )
+        }
+
+        SettingsSubScreen.BANSIFY_SERVICES -> {
+            BansifyServicesScreen(
+                accountState = accountState,
+                onBack = onBack,
+                onUpdateSync = onUpdateBansifySync,
+                onOpenService = onOpenService
+            )
+        }
+
+        SettingsSubScreen.HELP_SUPPORT -> {
+            com.bansify.browser.ui.screens.support.HelpSupportScreen(
+                settings = settings,
+                adBlockedCount = adBlockedCount,
+                onBack = onBack,
+                onNavigateSubScreen = onNavigateSubScreen,
+                onShowSnackbar = onShowSnackbar,
+                onOpenPublicReports = {
+                    onOpenUrl(com.bansify.browser.data.CommunityReportApi.PUBLIC_REPORTS_URL)
+                }
+            )
+        }
+
+        SettingsSubScreen.FEEDBACK -> {
+            com.bansify.browser.ui.screens.support.FeedbackRatingScreen(
+                settings = settings,
+                onBack = onBack,
+                onShowSnackbar = onShowSnackbar,
+                onOpenPublicReports = {
+                    onOpenUrl(com.bansify.browser.data.CommunityReportApi.PUBLIC_REPORTS_URL)
+                }
+            )
+        }
+
+        SettingsSubScreen.BUG_REPORT -> {
+            com.bansify.browser.ui.screens.support.BugReportContributionScreen(
+                settings = settings,
+                activeTabUrl = activeTab.url,
+                adBlockedCount = adBlockedCount,
+                onBack = onBack,
+                onShowSnackbar = onShowSnackbar,
+                onOpenPublicReports = {
+                    onOpenUrl(com.bansify.browser.data.CommunityReportApi.PUBLIC_REPORTS_URL)
+                }
+            )
+        }
+
+        SettingsSubScreen.DEVELOPER_OPTIONS,
+        SettingsSubScreen.DEV_REMOTE_DEBUGGING,
+        SettingsSubScreen.DEV_JS_CONSOLE,
+        SettingsSubScreen.DEV_PAGE_SOURCE,
+        SettingsSubScreen.DEV_DEVICE_WEBVIEW_INFO,
+        SettingsSubScreen.DEV_USER_AGENT,
+        SettingsSubScreen.DEV_SITE_DATA,
+        SettingsSubScreen.DEV_ERROR_LOG,
+        SettingsSubScreen.APP_CRASH_LOGS -> {
+            DeveloperOptionsScreenContent(
+                subScreen = subScreen,
+                settings = settings,
+                activeTab = activeTab,
+                activeWebView = activeWebView,
+                deviceDefaultUserAgent = deviceDefaultUserAgent,
+                effectiveUserAgent = effectiveUserAgent,
+                consoleEntries = consoleEntries,
+                devErrorEntries = devErrorEntries,
+                onBack = onBack,
+                onNavigateSubScreen = onNavigateSubScreen,
+                onSetMasterEnabled = onSetDeveloperOptionsMasterEnabled,
+                onSetShowDevToolsInMenu = { enabled ->
+                    onUpdateSettings { it.copy(showDeveloperToolsInMenu = enabled) }
+                },
+                onSetRemoteDebuggingEnabled = onSetRemoteDebuggingEnabled,
+                onResetDeveloperSettings = onResetDeveloperSettings,
+                onEvaluateConsoleSnippet = onEvaluateConsoleSnippet,
+                onClearConsole = onClearConsole,
+                onClearDevErrors = onClearDevErrors,
+                onApplyUserAgent = onApplyUserAgent,
+                onClearWebViewCache = onClearWebViewCache,
+                onShowSnackbar = onShowSnackbar
+            )
+        }
+
+        SettingsSubScreen.MAIN -> {
+            BansifySettingsHome(
+                settings = settings,
+                appVersion = com.bansify.browser.BuildConfig.VERSION_NAME,
+                preferenceCount = 21,
+                onBack = onBack,
+                onNavigate = onNavigateSubScreen,
+                onReplayOnboarding = {
+                    onUpdateSettings { it.copy(onboardingCompleted = false) }
+                }
+            )
+        }
+
+        else -> {
+            SettingsSubScreenContent(
+                subScreen = subScreen,
+                updateState = updateState,
+                autoCheckUpdates = autoCheckUpdates,
+                showUpdatePopup = showUpdatePopup,
+                onCheckForUpdates = onCheckForUpdates,
+                onDownloadUpdate = onDownloadUpdate,
+                onInstallUpdate = onInstallUpdate,
+                onOpenPlayListing = onOpenPlayListing,
+                onSetAutoCheckUpdates = onSetAutoCheckUpdates,
+                onSetShowUpdatePopup = onSetShowUpdatePopup,
+                onCancelUpdateDownload = onCancelUpdateDownload,
+                onOpenUpdateSheet = onOpenUpdateSheet,
+                settings = settings,
+                onBack = onBack,
+                onNavigateSubScreen = onNavigateSubScreen,
+                onOpenDeleteBrowsingData = onOpenDeleteBrowsingData,
+                onUpdateSettings = onUpdateSettings,
+                adBlockedCount = adBlockedCount,
+                sitePermissionDecisions = sitePermissionDecisions,
+                onResetAdBlockCount = onResetAdBlockCount,
+                onForgetSitePermission = onForgetSitePermission,
+                onForgetAllSitePermissions = onForgetAllSitePermissions,
+                adBlockAllowlist = adBlockAllowlist,
+                onDisallowAds = onDisallowAds,
+                onClearAdsAllowlist = onClearAdsAllowlist,
+                credentials = credentials,
+                onSaveCredential = onSaveCredential,
+                onDeleteCredential = onDeleteCredential,
+                onDeleteAllCredentials = onDeleteAllCredentials,
+                onApplicationVersionClick = onApplicationVersionClick,
+                onOpenGeckoDiagnostics = onOpenGeckoDiagnostics,
+                activeWebView = activeWebView,
+                onShowSnackbar = onShowSnackbar
+            )
+        }
+    }
+}
+
+@Composable
+fun ExpressiveSettingsSectionTitle(title: String) {
+    val isDark = LocalIsDarkBrowserTheme.current
+    val accent = if (isDark) {
+        BansifyTokens.DarkPrimary
+    } else {
+        BansifyTokens.LightPrimary
+    }
+    Text(
+        text = title.uppercase(),
+        color = accent,
+        fontSize = 12.sp,
+        fontWeight = FontWeight.SemiBold,
+        letterSpacing = 1.sp,
+        modifier = Modifier.padding(start = 2.dp, top = 12.dp, bottom = 8.dp)
+    )
+}
+
+@Composable
+fun ExpressiveSettingsCardRow(
+    index: Int,
+    totalCount: Int,
+    title: String,
+    subtitle: String? = null,
+    testTag: String = "",
+    icon: ImageVector? = null,
+    pastel: BansifyPastelPair = bansifyPastelPair(index),
+    onClick: () -> Unit
+) {
+    val isDark = LocalIsDarkBrowserTheme.current
+    val compact = LocalCompactDensity.current
+    val expressivePastel = LocalExpressivePastelCards.current
+    val onSurface = if (isDark) BansifyTokens.DarkOnSurface else BansifyTokens.LightOnSurface
+    val onVariant = if (isDark) BansifyTokens.DarkOnSurfaceVariant else BansifyTokens.LightOnSurfaceVariant
+    val badgeBg = if (expressivePastel) {
+        pastel.container
+    } else {
+        if (isDark) BansifyTokens.DarkContainerHighest else BansifyTokens.LightContainerHighest
+    }
+    val badgeFg = if (expressivePastel) {
+        pastel.onContainer
+    } else {
+        MaterialTheme.colorScheme.primary
+    }
+
+    ExpressiveGroupedCard(
+        index = index,
+        totalCount = totalCount,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
+                .padding(horizontal = 16.dp, vertical = if (compact) 10.dp else 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            if (icon != null) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(badgeBg, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = badgeFg,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    color = onSurface,
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Medium
+                )
+                if (!subtitle.isNullOrBlank()) {
+                    Text(
+                        text = subtitle,
+                        color = onVariant,
+                        fontSize = 13.sp
+                    )
+                }
+            }
+            Icon(
+                imageVector = Icons.Outlined.ChevronRight,
+                contentDescription = null,
+                tint = onVariant,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
+}
